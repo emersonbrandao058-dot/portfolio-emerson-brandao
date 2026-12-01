@@ -19,9 +19,14 @@
 .cine-brand span { color:var(--red); }
 .cine-bar nav { display:flex; gap:clamp(20px,2.4vw,34px); font-size:15px; }
 .cine-bar nav a { position:relative; padding-block:10px; color:var(--muted); transition:color .2s; }
-.cine-bar nav a::after { content:''; position:absolute; left:50%; bottom:0; width:5px; height:5px; margin-left:-2.5px; border-radius:50%; background:var(--red); transform:scale(0); transition:transform .3s var(--cine-ease); }
+/* Invisible hit area: 44px tall for a thumb without moving the bar's layout. */
+.cine-bar nav a::before { content:''; position:absolute; inset:-3px -6px; }
+.cine-bar nav a::after { content:''; position:absolute; left:50%; bottom:0; width:5px; height:5px; margin-left:-2.5px; border-radius:50%; background:var(--red); opacity:0; transform:scale(.4); transition:transform .3s var(--cine-ease),opacity .2s ease; }
 .cine-bar nav a:is(:hover,:focus-visible) { color:var(--ink); }
-.cine-bar nav a:is(:hover,:focus-visible)::after { transform:scale(1); }
+.cine-bar nav a:focus-visible::after { opacity:1; transform:scale(1); }
+@media(hover:hover) and (pointer:fine) {
+  .cine-bar nav a:hover::after { opacity:1; transform:scale(1); }
+}
 
 /* Portrait: an independent image, centred and anchored to the top, fading into the ground. */
 .cine-portrait { position:absolute; z-index:0; top:clamp(0px,1.4vh,20px); left:50%; width:min(92vw,188svh); aspect-ratio:1672/941; translate:-50% 0; pointer-events:none; }
@@ -67,7 +72,7 @@ html.is-preloading .cine-glow::before, html.is-preloading .lens-glint, html.is-p
 .cine-actions { display:flex; flex-wrap:wrap; gap:12px 14px; margin-top:clamp(28px,3vw,40px); }
 
 .cine-cta { position:relative; isolation:isolate; overflow:hidden; display:inline-flex; align-items:center; justify-content:space-between; gap:22px; min-height:60px; padding:6px 6px 6px 28px; border-radius:999px; background:#fff; color:#0a0a0a; font-size:16px; font-weight:600; transition:color .4s var(--cine-ease),transform .2s; }
-.cine-cta::before { content:''; position:absolute; z-index:-1; right:6px; top:50%; width:48px; height:48px; margin-top:-24px; border-radius:50%; background:var(--red); transition:transform .6s cubic-bezier(.7,0,.2,1); }
+.cine-cta::before { content:''; position:absolute; z-index:-1; right:6px; top:50%; width:48px; height:48px; margin-top:-24px; border-radius:50%; background:var(--red); transition:transform .45s var(--ease-out); }
 .cine-cta-icon { display:grid; place-items:center; flex:none; width:48px; height:48px; border-radius:50%; color:#fff; transition:transform .5s var(--cine-ease); }
 .cine-ghost { display:inline-flex; align-items:center; min-height:60px; padding:0 30px; border:1.5px solid rgba(255,255,255,.34); border-radius:999px; color:var(--ink); font-size:16px; font-weight:500; transition:border-color .25s,background-color .25s,transform .2s; }
 .cine-cta:focus-visible { color:#fff; }

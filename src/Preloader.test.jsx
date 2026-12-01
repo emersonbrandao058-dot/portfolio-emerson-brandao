@@ -1,6 +1,8 @@
 import { act, cleanup, render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { Preloader, PRELOADER_DONE_EVENT, PRELOADER_TIMING, whenPreloaderDone } from './Preloader.jsx';
+import {
+  Preloader, PRELOADER_DONE_EVENT, PRELOADER_SEEN_KEY, PRELOADER_TIMING, shouldShowPreloader, whenPreloaderDone,
+} from './Preloader.jsx';
 
 const { min, max, fade, lift, reducedFade } = PRELOADER_TIMING;
 const EXIT = fade + lift;
@@ -206,6 +208,26 @@ describe('Preloader', () => {
   it('marca o preloader como aria-hidden', () => {
     render(<Preloader />);
     expect(preloader().getAttribute('aria-hidden')).toBe('true');
+  });
+});
+
+describe('shouldShowPreloader', () => {
+  afterEach(() => {
+    vi.restoreAllMocks(); // antes de limpar: o teste de storage bloqueado deixa o getter lançando
+    window.sessionStorage.clear();
+  });
+
+  it('mostra na primeira visita da sessão e pula nas seguintes', () => {
+    expect(shouldShowPreloader()).toBe(true);
+    expect(window.sessionStorage.getItem(PRELOADER_SEEN_KEY)).toBe('1');
+    expect(shouldShowPreloader()).toBe(false);
+  });
+
+  it('mostra sempre quando o storage não está disponível', () => {
+    // Como no navegador com cookies bloqueados: ler window.sessionStorage já lança SecurityError.
+    vi.spyOn(window, 'sessionStorage', 'get').mockImplementation(() => { throw new Error('bloqueado'); });
+    expect(shouldShowPreloader()).toBe(true);
+    expect(shouldShowPreloader()).toBe(true);
   });
 });
 

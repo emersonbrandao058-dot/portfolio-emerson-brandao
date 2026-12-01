@@ -6,7 +6,7 @@ import { useI18n } from './i18n.jsx';
 const REVEAL_AFTER = 2500;
 /* After this long without a load event the viewer offers the new-tab route. */
 const SLOW_AFTER = 12000;
-const CLOSE_MS = 260;
+const CLOSE_MS = 200; // matches the .pv.is-closing transition in projects.css
 
 /* A small browser inside the portfolio: one tab per live project, the real site in an iframe,
    a desktop / phone width switch and a way out to the real page at every moment. */
