@@ -112,7 +112,7 @@
 }
 .ab-bubble::before { content:''; width:8px; height:8px; border-radius:50%; background:var(--ab-red); }
 .ab-bubble::after { content:''; position:absolute; left:68%; bottom:-9px; width:18px; height:18px; background:#fff; clip-path:polygon(0 0,100% 0,62% 100%); }
-.ab-bubble.is-on { opacity:1; transform:none; transition:opacity .35s ease,transform .6s cubic-bezier(.34,1.56,.64,1); }
+.ab-bubble.is-on { opacity:1; transform:none; transition:opacity .3s ease,transform .45s cubic-bezier(.34,1.2,.64,1); }
 
 /* Chapters: where the reader is, with a red thread that fills as the stage plays. */
 .ab-chapters { grid-area:2/1; position:relative; z-index:2; max-width:36rem; color:var(--ab-quiet); }

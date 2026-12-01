@@ -74,14 +74,16 @@
 .fq-text { font:600 clamp(16px,1.3vw,19px)/1.35 var(--fq-display); letter-spacing:-.015em; text-wrap:balance; transition:transform .6s var(--fq-ease); }
 
 /* Plus to minus: the upright bar turns flat as the circle fills with red. */
-.fq-icon { position:relative; display:grid; place-items:center; flex:none; width:36px; height:36px; border:1.5px solid rgba(255,255,255,.16); border-radius:50%; transition:background-color .4s,border-color .4s,transform .6s var(--fq-ease); }
+.fq-icon { position:relative; display:grid; place-items:center; flex:none; width:36px; height:36px; border:1.5px solid rgba(255,255,255,.16); border-radius:50%; transition:background-color .25s,border-color .25s,transform .35s var(--fq-ease),scale .16s var(--ease-out); }
 .fq-icon i { grid-area:1/1; width:12px; height:1.5px; background:currentColor; }
-.fq-icon i:last-child { transform:rotate(90deg); transition:transform .5s var(--fq-ease); }
+.fq-icon i:last-child { transform:rotate(90deg); transition:transform .3s var(--fq-ease); }
+/* Press feedback on the circle: the whole row is the target, but scaling a full-width slab reads as a glitch. */
+.fq-trigger:active .fq-icon { scale:.9; }
 .fq-item.is-open .fq-icon { border-color:var(--fq-red); background:var(--fq-red); transform:rotate(180deg); }
 .fq-item.is-open .fq-icon i:last-child { transform:rotate(0); }
 
 /* The answer opens with its row, then settles in. Closed, it is hidden from reading and search alike. */
-.fq-panel { display:grid; grid-template-rows:0fr; visibility:hidden; transition:grid-template-rows .55s var(--fq-ease),visibility 0s linear .55s; }
+.fq-panel { display:grid; grid-template-rows:0fr; visibility:hidden; transition:grid-template-rows .3s var(--fq-ease),visibility 0s linear .3s; }
 .fq-item.is-open .fq-panel { grid-template-rows:1fr; visibility:visible; transition-delay:0s; }
 .fq-panel-in { min-height:0; overflow:hidden; }
 .fq-panel-in p {
@@ -89,7 +91,7 @@
   font-size:clamp(15px,1.1vw,16.5px); line-height:1.65; color:rgba(255,255,255,.74); text-wrap:pretty;
   opacity:0; transform:translateY(-6px); transition:opacity .2s ease,transform .3s ease;
 }
-.fq-item.is-open .fq-panel-in p { opacity:1; transform:none; transition:opacity .5s ease .15s,transform .7s var(--fq-ease) .15s; }
+.fq-item.is-open .fq-panel-in p { opacity:1; transform:none; transition:opacity .3s ease .08s,transform .4s var(--fq-ease) .08s; }
 
 @media(hover:hover) and (pointer:fine) {
   .fq-item:not(.is-open):hover::before { opacity:.75; transform:scaleX(.8); }

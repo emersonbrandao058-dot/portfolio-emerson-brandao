@@ -122,6 +122,21 @@ export function collectAssets(exclude) {
   return tasks;
 }
 
+export const PRELOADER_SEEN_KEY = 'emerson-preloader-seen';
+
+// O preloader é a primeira impressão: na mesma sessão (recarregar, voltar de um projeto,
+// abrir o link de novo na aba) o site abre direto. Sem acesso ao storage (aba privada,
+// bloqueio), mostra sempre, como antes.
+export function shouldShowPreloader() {
+  try {
+    if (window.sessionStorage.getItem(PRELOADER_SEEN_KEY)) return false;
+    window.sessionStorage.setItem(PRELOADER_SEEN_KEY, '1');
+  } catch {
+    // segue mostrando
+  }
+  return true;
+}
+
 // Para quem precisa esperar o preloader (ex.: animação de entrada da hero).
 // Se ele já saiu (ou nunca existiu), chama na hora.
 export function whenPreloaderDone(callback) {

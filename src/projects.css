@@ -56,10 +56,10 @@
 .pj-shot img { display:block; width:auto; max-width:none; height:105%; translate:0 0; transition:translate 3.2s cubic-bezier(.45,0,.2,1); will-change:translate; }
 
 .pj-cursor { position:absolute; left:0; top:0; z-index:3; display:none; pointer-events:none; }
-.pj-cursor>span { display:grid; place-items:center; width:104px; height:104px; margin:-52px 0 0 -52px; border-radius:50%; background:var(--pj-red); color:#fff; font-size:13px; font-weight:600; line-height:1.15; text-align:center; scale:0; transition:scale .45s var(--pj-ease); }
+.pj-cursor>span { display:grid; place-items:center; width:104px; height:104px; margin:-52px 0 0 -52px; border-radius:50%; background:var(--pj-red); color:#fff; font-size:13px; font-weight:600; line-height:1.15; text-align:center; opacity:0; scale:.5; transition:scale .3s var(--pj-ease),opacity .2s ease; }
 .pj-screen.has-cursor { cursor:none; }
 .pj-screen.has-cursor .pj-cursor { display:block; }
-.pj-screen.is-hovered .pj-cursor>span { scale:1; }
+.pj-screen.is-hovered .pj-cursor>span { opacity:1; scale:1; }
 
 /* Brief: name and kind, what it does, then stack and actions on one ruled line. */
 .pj-body { display:flex; flex-direction:column; flex:1; gap:16px; padding:clamp(20px,2vw,28px) clamp(6px,.8vw,12px) 6px; }
@@ -75,7 +75,7 @@
 
 /* Primary action: the hero's white pill; its red dot floods the pill on hover. */
 .pj-explore { position:relative; isolation:isolate; overflow:hidden; display:inline-flex; align-items:center; justify-content:space-between; gap:18px; min-height:52px; padding:4px 4px 4px 22px; border:0; border-radius:999px; background:#fff; color:#0a0a0a; font-size:15px; font-weight:600; white-space:nowrap; transition:color .4s var(--pj-ease),transform .2s; }
-.pj-explore::before { content:''; position:absolute; z-index:-1; right:4px; top:50%; width:44px; height:44px; margin-top:-22px; border-radius:50%; background:var(--pj-red); transition:transform .6s cubic-bezier(.7,0,.2,1); }
+.pj-explore::before { content:''; position:absolute; z-index:-1; right:4px; top:50%; width:44px; height:44px; margin-top:-22px; border-radius:50%; background:var(--pj-red); transition:transform .45s var(--ease-out); }
 .pj-explore-icon { display:grid; place-items:center; flex:none; width:44px; height:44px; border-radius:50%; color:#fff; transition:transform .5s var(--pj-ease); }
 .pj-explore:active { transform:scale(.97); }
 .pj-visit { display:grid; place-items:center; flex:none; width:52px; height:52px; border:1.5px solid rgba(255,255,255,.24); border-radius:50%; color:var(--pj-ink); transition:border-color .25s,background-color .25s; }
@@ -152,12 +152,14 @@ html.pv-locked { overflow:hidden; }
 .pv[open] { display:flex; }
 .pv::backdrop { background:rgba(0,0,0,.8); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); animation:pv-fade .4s ease both; }
 .pv :is(a,button):focus-visible { outline:2px solid #fff; outline-offset:2px; }
-.pv-panel { display:flex; flex-direction:column; width:100%; max-width:1520px; height:100%; min-height:0; margin:auto; overflow:hidden; border:1px solid var(--pv-line); border-radius:20px; background:#0b0b0b; box-shadow:0 40px 140px rgba(0,0,0,.7); animation:pv-in .6s var(--pv-ease) both; }
-.pv.is-closing .pv-panel { animation:pv-out .26s cubic-bezier(.4,0,1,1) both; }
-.pv.is-closing::backdrop { animation:pv-fade .26s ease reverse both; }
+.pv-panel { display:flex; flex-direction:column; width:100%; max-width:1520px; height:100%; min-height:0; margin:auto; overflow:hidden; border:1px solid var(--pv-line); border-radius:20px; background:#0b0b0b; box-shadow:0 40px 140px rgba(0,0,0,.7); transition:opacity .4s var(--pv-ease),transform .4s var(--pv-ease); }
+/* Transitions, not keyframes: closing during the entrance turns back from where the panel is,
+   instead of jumping to the open pose first. The exit is quicker than the entrance. */
+@starting-style { .pv-panel { opacity:0; transform:translateY(28px) scale(.97); } }
+.pv.is-closing .pv-panel { opacity:0; transform:translateY(16px) scale(.98); transition-duration:.2s; transition-timing-function:var(--ease-out); }
+.pv.is-closing::backdrop { animation:pv-fade .2s ease reverse both; }
 @keyframes pv-fade { from { opacity:0; } }
 @keyframes pv-in { from { opacity:0; transform:translateY(28px) scale(.97); } }
-@keyframes pv-out { to { opacity:0; transform:translateY(16px) scale(.98); } }
 .pv-heading { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 
 .pv-bar { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,auto) minmax(0,1fr); align-items:center; gap:12px; padding:10px; border-bottom:1px solid var(--pv-line); background:#0f0f0f; }
@@ -186,7 +188,7 @@ html.pv-locked { overflow:hidden; }
 
 /* The stage: the site fills it on desktop; in phone width it stands on a dotted table. */
 .pv-stage { position:relative; flex:1; min-height:0; display:grid; place-items:center; overflow:hidden; background:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.2px) 0 0/22px 22px,#050505; }
-.pv-viewport { position:relative; width:100%; height:100%; overflow:hidden; background:#0b0b0b; transition:width .55s var(--pv-ease),height .55s var(--pv-ease),border-radius .55s var(--pv-ease),box-shadow .55s; }
+.pv-viewport { position:relative; width:100%; height:100%; overflow:hidden; background:#0b0b0b; transition:width .35s var(--ease-out),height .35s var(--ease-out),border-radius .35s var(--ease-out),box-shadow .35s; }
 .pv-stage.is-mobile .pv-viewport { width:min(390px,100% - 32px); height:min(844px,100% - 48px); border-radius:34px; box-shadow:0 0 0 7px #1c1c1c,0 0 0 8px #2b2b2b,0 30px 80px rgba(0,0,0,.6); }
 .pv-viewport iframe { position:absolute; inset:0; display:block; width:100%; height:100%; border:0; background:#fff; }
 
@@ -230,8 +232,8 @@ html.pv-locked { overflow:hidden; }
   .pj-led.is-live::after, .pj-caret, .pj-build-track i { animation:none; }
   .pj-build-track i { width:62%; }
   .pj-shot img { transition:none; }
-  .pv::backdrop, .pv-panel, .pv-progress, .pv-slow { animation:none; }
-  .pv-viewport, .pv-veil { transition:none; }
+  .pv::backdrop, .pv-progress, .pv-slow { animation:none; }
+  .pv-panel, .pv-viewport, .pv-veil { transition:none; }
 }
 @media(forced-colors:active) {
   .pj-wip-title, .pj-wip-title>span { color:CanvasText; background:none; }

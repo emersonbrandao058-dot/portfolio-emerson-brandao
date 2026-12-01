@@ -14,6 +14,8 @@
   --line:#36383f;
   --control-border:#626570;
   --accent-hover:#5667e0;
+  /* Strong ease-out for UI responses (press, hover fill, exits): moves at once, settles softly. */
+  --ease-out:cubic-bezier(.23,1,.32,1);
   color:var(--ink);
   background:var(--canvas);
   scrollbar-color:#575963 var(--canvas);
